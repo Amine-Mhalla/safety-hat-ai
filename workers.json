@@ -1,0 +1,36 @@
+{
+  "workers": [
+    {
+      "id": 1,
+      "name": "Worker 1",
+      "color": "#4fc3f7",
+      "card_uid": "3941CE06",
+      "helmet_id": "helmet-01",
+      "helmet_mac": "7C:4F:AD:B7:71:40"
+    },
+    {
+      "id": 2,
+      "name": "Worker 2",
+      "color": "#81c784",
+      "card_uid": "A3B72219",
+      "helmet_id": "",
+      "helmet_mac": ""
+    },
+    {
+      "id": 3,
+      "name": "Worker 3",
+      "color": "#4db6ac",
+      "card_uid": "84D16AC3",
+      "helmet_id": "",
+      "helmet_mac": ""
+    },
+    {
+      "id": 4,
+      "name": "Worker 4",
+      "color": "#bcaaa4",
+      "card_uid": "57120F88",
+      "helmet_id": "",
+      "helmet_mac": ""
+    }
+  ]
+}

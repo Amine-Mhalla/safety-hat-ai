@@ -1,0 +1,11 @@
+# big public datasets: download them and rebuild (see README)
+data/*
+!data/.gitkeep
+*.zip
+__pycache__/
+*.pyc
+hat_model_own.joblib
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out

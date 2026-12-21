@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "TSYP14 Smart Helmet - ESP32-S3, no resistors, no battery",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": -120, "left": 250, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 120, "left": 330, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 290, "left": 230, "attrs": { "color": "red", "key": "b" } },
+    { "type": "wokwi-led", "id": "led1", "top": -110, "left": 150, "attrs": { "color": "red" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -160, "left": 30, "attrs": { "volume": "0.3" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "imu1:VCC", "esp:3V3.1", "red", [] ],
+    [ "imu1:GND", "esp:GND.1", "black", [] ],
+    [ "imu1:SCL", "esp:9", "blue", [] ],
+    [ "imu1:SDA", "esp:8", "yellow", [] ],
+
+    [ "gas1:VCC", "esp:3V3.2", "red", [] ],
+    [ "gas1:GND", "esp:GND.2", "black", [] ],
+    [ "gas1:AOUT", "esp:4", "orange", [] ],
+
+    [ "btn1:1.l", "esp:5", "green", [] ],
+    [ "btn1:2.l", "esp:GND.2", "black", [] ],
+
+    [ "led1:A", "esp:6", "violet", [] ],
+    [ "led1:C", "esp:GND.1", "black", [] ],
+
+    [ "bz1:2", "esp:7", "white", [] ],
+    [ "bz1:1", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

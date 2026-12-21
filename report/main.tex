@@ -1,0 +1,214 @@
+% Smart Safety Helmet - IEEE TSYP14 Edge IoT Challenge (1st place), report
+% Two-column IEEE conference look (same appearance as the challenge template), standard packages only.
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=0.625in,right=0.625in,top=0.75in,bottom=0.9in,columnsep=0.25in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{balance}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\usepackage[font=footnotesize,labelsep=period]{caption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{cite}
+\usepackage{stfloats}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Smart Safety Helmet},pdfcreator={},pdfproducer={}]{hyperref}
+\usepackage{xurl}
+\hyphenation{FallAllD EdgeFall ESP-NOW}
+
+% ---------- IEEE-like headings ----------
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\centering\normalsize\scshape}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titleformat{\subsection}[runin]{\normalsize\itshape}{\thesubsection.}{0.4em}{}[]
+\titlespacing*{\subsection}{0pt}{5pt}{0.5em}
+\captionsetup[table]{labelformat=simple,labelsep=newline,textfont=sc,justification=centering}
+\renewcommand{\thetable}{\Roman{table}}
+\captionsetup[figure]{name=Fig.}
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+\DeclareRobustCommand{\circled}[1]{\tikz[baseline=(c.base)]\node[circle,draw,inner sep=0.6pt,font=\tiny\bfseries](c){#1};}
+\renewcommand{\abstractname}{}
+
+\tikzset{
+  blk/.style={draw=#1!70!black,fill=#1!8,rounded corners=2pt,align=center,font=\scriptsize,inner sep=2.5pt,text width=2.55cm},
+  sub/.style={draw=#1!60!black,fill=white,rounded corners=1.5pt,align=center,font=\tiny,inner sep=1.6pt,text width=2.35cm},
+  grp/.style={draw=#1!70!black,fill=#1!4,rounded corners=4pt,inner sep=4pt},
+  ttl/.style={font=\scriptsize\bfseries,text=#1!70!black},
+  arr/.style={-{Stealth[length=4pt]},thick,#1!70!black},
+  link/.style={-{Stealth[length=4pt]},thick,#1},
+}
+
+\begin{document}
+
+\title{\vspace{-0.6cm}\LARGE Smart Safety Helmet: An Edge-AI Safety Helmet for Fall,\\Helmet-Drop and Gas Detection in Underground Mines\vspace{-0.3cm}}
+\author{\normalsize Amine Mhalla Dit Aounallah and team\\[1pt]\small IEEE ENISo Student Branch, National Engineering School of Sousse (ENISo), University of Sousse, Tunisia\\[1pt]\small\itshape 1st Place, TSYP14 CAS Edge IoT Challenge, December 2026\vspace{-0.6cm}}
+\date{}
+\maketitle
+\thispagestyle{empty}
+
+\noindent\textbf{\textit{Abstract}---Underground miners work in isolated galleries where a fall, a gas leak or a lost helmet may go unnoticed for minutes. We present Smart Safety Helmet, a low-cost connected hard hat that detects these events on the helmet itself. An ESP32-S3 samples an MPU6050 inertial sensor at 100~Hz; every impact above 2~g opens a 6-s window from which 13 orientation-independent features (impact, head-tilt change, post-impact stillness) are computed and classified by a 100-tree Random Forest into \emph{fall}, \emph{normal} or \emph{helmet dropped}. An MQ-2 sensor, an SOS button, a buzzer and an LED complete the helmet. RFID checkpoints report each worker's last zone to a supervisor station over ESP-NOW, and a dashboard shows workers, alarms and lost helmets (``no signal''). Trained on two public fall datasets plus our own helmet recordings and tested on people never seen in training, the detector catches 77\% of falls at about 1\% false alarms (92.5\% at 4.7\%) and recognised all four held-out helmet throws, while running entirely on the microcontroller.}
+
+\vspace{2pt}
+\noindent\textbf{\textit{Index Terms}---edge AI, fall detection, smart helmet, ESP32, Random Forest, RFID, ESP-NOW, LoRa, mining safety.}
+
+\section{Introduction}
+Mining employs about 1\% of the global workforce but accounts for about 8\% of fatal accidents at work~\cite{ilo}. Underground, GPS is unavailable, cellular coverage is often absent and a worker who falls, faints or is exposed to gas may be unable to call for help. The delay before someone notices is what turns an incident into a fatality.
+
+Commercial connected helmets exist but are expensive, and most low-cost prototypes detect falls with a fixed acceleration threshold, which triggers on every knock against a beam. We propose \emph{Smart Safety Helmet}, a hard hat that (i)~detects falls with a machine-learning model running on the helmet's microcontroller, (ii)~distinguishes a dropped or removed helmet from a fallen worker, (iii)~monitors combustible gas, (iv)~offers a manual SOS, and (v)~tells the supervisor which zone each worker was last seen in, without internet or GPS.
+
+\section{Related Work}
+Fall detection with wearable accelerometers is well studied~\cite{igual}. Threshold rules on the acceleration magnitude are simple and fast but trade missed falls against false alarms~\cite{bourke}. Learning-based detectors improve this trade-off and are trained on public datasets such as SisFall (waist sensor)~\cite{sisfall} and FallAllD (neck, wrist and waist devices, 15 subjects)~\cite{fallalld}, or neck-mounted sets such as EdgeFall~\cite{edgefall}. No public dataset records a sensor on the head inside a hard hat, and none contains helmets that are dropped or knocked, the two events that most often fool a helmet-based detector. Our work therefore combines public neck-sensor data with our own helmet recordings, and evaluates on unseen people with a false-alarm budget fixed in advance.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_arch.pdf}
+\caption{Smart Safety Helmet architecture. \protect\circled{1} The helmet runs the complete fall / helmet-drop detector on its ESP32-S3 and raises a local alarm; \protect\circled{2} RFID checkpoints report zone changes over ESP-NOW; \protect\circled{3} the supervisor station shows alarms and each worker's last known zone; \protect\circled{4} the model is trained offline and exported to C. Dashed elements are planned extensions.}
+\label{fig:arch}
+\vspace{-2mm}
+\end{figure*}
+
+\section{Methodology / Materials and Methods}
+\subsection{System architecture}
+The system has three physical nodes (Fig.~\ref{fig:arch}). The \emph{helmet} senses, decides and raises the local alarm by itself, so a fall is signalled even when every network is down. \emph{RFID checkpoints} at zone entrances read the worker's tag and send the zone change to the \emph{supervisor station}, which also receives helmet alarms and heartbeats and drives a dashboard (map of zones, worker positions, alarms). Classification never leaves the helmet: the network only carries short alert messages.
+
+\subsection{Helmet hardware}
+An ESP32-S3 (dual-core 240~MHz, 16~MB flash) reads an MPU6050 over I$^2$C at exactly 100~Hz in a dedicated FreeRTOS task, configured to $\pm$8~g, $\pm$2000~$^\circ$/s and a 44~Hz internal low-pass filter. An MQ-2 combustible-gas sensor is read through the ADC with hysteresis (alarm above a threshold, clear below a lower one, after a warm-up period). A push button (SOS / cancel), a buzzer and a red LED form the local interface; the LED current is limited in firmware so no resistor is needed. The electronics, an 18650 Li-ion cell holder and a slide switch are fixed inside the shell (Fig.~\ref{fig:hat}); bench tests so far used USB power. Table~\ref{tab:hw} lists the parts.
+
+\begin{table}[!t]
+\caption{Hardware of the three nodes}
+\label{tab:hw}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.2cm}L{2.05cm}L{3.95cm}@{}}
+\toprule
+Component & Interface & Role\\
+\midrule
+ESP32-S3 (N16R8) & -- & edge AI, alarm logic, Wi-Fi / ESP-NOW\\
+MPU6050 & I$^2$C (GPIO 8/9) & accel.\ $\pm$8\,g, gyro $\pm$2000\,$^\circ$/s, 100\,Hz\\
+MQ-2 & ADC (GPIO 4) & combustible gas (e.g., methane, LPG), smoke\\
+Push button & GPIO 5, pull-up & SOS (hold 2\,s) / cancel pre-alarm\\
+Buzzer, red LED & GPIO 7 / GPIO 6 & local pre-alarm and siren\\
+18650 cell, switch & -- & helmet power\\
+\midrule
+MFRC522 + tags & SPI & checkpoint: worker identification\\
+2 $\times$ ESP32-S3 & ESP-NOW, USB & checkpoint and supervisor nodes\\
+\bottomrule
+\end{tabular}
+\vspace{-3mm}
+\end{table}
+
+\subsection{Edge-AI fall and helmet-drop detection}
+The detector runs in four stages, identical in Python (training) and C (helmet):
+\begin{enumerate}
+\item \emph{Trigger.} An impact starts when $|a|=\sqrt{a_x^2+a_y^2+a_z^2}>2$\,g. Impacts are queued, so a fall that follows a stumble within seconds still gets its own decision.
+\item \emph{Window.} The helmet keeps 1~s before and 5~s after the impact (600 samples). Waiting 5~s lets the model see whether the person stays down, the key sign of a person needing help.
+\item \emph{Features.} 13 numbers: peak, minimum, mean and spread of $|a|$, sharpest change, free-fall dip before the impact, stillness at the end of the first 2~s; the head-tilt change
+\begin{equation}
+\theta=\arccos\frac{\bar{\mathbf a}_{\mathrm{pre}}\cdot\bar{\mathbf a}_{\mathrm{post}}}{\lVert\bar{\mathbf a}_{\mathrm{pre}}\rVert\,\lVert\bar{\mathbf a}_{\mathrm{post}}\rVert},
+\end{equation}
+the angle between the gravity direction before and after the impact (independent of how the sensor is mounted); and five ``movement afterwards'' statistics over 0.5-s blocks from 1 to 5~s after the impact.
+\item \emph{Classification.} A Random Forest~\cite{breiman} of 100 trees (depth $\le$ 8) outputs $P(\mathit{fall})$ and $P(\mathit{dropped})$. A fall is declared when $P(\mathit{fall})\ge\tau$; otherwise the most likely remaining class wins. $\tau$ is chosen on training people only so that normal activity produces about 1\% false alarms.
+\end{enumerate}
+The model is trained with scikit-learn~\cite{sklearn} and converted by a script into C arrays (9\,348 nodes, $\approx$155~KB of flash). On the helmet, a fall or dropped helmet starts a 10-s pre-alarm (beeps, fast LED) that the worker can cancel with the button; otherwise it escalates to a siren and an alert. Holding the button for 2~s sends an SOS; gas above the limit raises an immediate alarm.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.42\columnwidth]{figures/helmet.png}
+\caption{Prototype helmet (inside view): ESP32-S3 and breadboard with MPU6050, buzzer and wiring under the suspension, 18650 cell holder, and the LED and switch fixed on the brim.}
+\label{fig:hat}
+\vspace{-3mm}
+\end{figure}
+
+\subsection{Localization and communication}
+Each worker carries an RFID tag. An ESP32-S3 checkpoint with an MFRC522 reader maps the tag UID to a worker and toggles his zone (e.g., Entrance $\leftrightarrow$ Tunnel A); the change is sent to the supervisor's ESP32-S3 over ESP-NOW~\cite{espnow}, a direct ESP32-to-ESP32 radio link that needs no router or internet, and forwarded by USB to the dashboard. When an alarm arrives, the dashboard therefore shows the worker's last known zone (Fig.~\ref{fig:dash}). The helmet publishes its alerts and a 2-s heartbeat over Wi-Fi/MQTT; the broker's ``last will'' and the dashboard flag a helmet that stops reporting (broken, battery empty or out of range) as \emph{no signal}. For long galleries and caves without any network coverage, the same short alert packets can be carried by a sub-GHz LoRa transceiver, whose chirp spread spectrum trades bit rate for very high sensitivity: measurements in an underground gold mine reported a line-of-sight path-loss exponent of only 1.25 over a 240-m drive~\cite{lora}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/dashboard_cave.png}
+\caption{Supervisor dashboard, top view of the mine (demo run). Each worker is shown in the zone of his last RFID scan; the fall of worker~1 in Tunnel~A raises the red banner and ring. A side panel (not shown) lists each worker's zone, helmet state, gas and battery, and logs every event.}
+\label{fig:dash}
+\vspace{-3mm}
+\end{figure}
+
+\section{Results and Discussion}
+\subsection{Datasets and protocol}
+FallAllD~\cite{fallalld} provides the closest public proxy to a head sensor: its neck device (14 subjects with neck data, 238~Hz, $\pm$8~g) was converted to g, resampled to 100~Hz and cut with the firmware's own trigger, giving 1\,766 impacts with a full 5-s aftermath (731 falls, 1\,035 normal activities); every fall passed the 2-g trigger. EdgeFall~\cite{edgefall} (174 trials, another neck sensor and other people) served first as an external test and then as extra training data. Our helmet recordings (Section~IV-\ref{sec:own}) add the \emph{dropped} class. All results are leave-one-person-out: the tested person is never in the training set, and the alert threshold is selected inside the training folds only.
+
+\begin{table}[!t]
+\caption{Falls caught and false alarms on people never seen in training (FallAllD neck data unless stated)}
+\label{tab:res}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{4.55cm}cc@{}}
+\toprule
+Method (leave-one-person-out) & Falls caught & False alarms\\
+\midrule
+Fixed threshold rule (no AI) & 62.7\% & 15.6\%\\
+RF, 7 impact features, 2-s window$^{a}$ & 86.5\% & 10.9\%\\
+\quad + head-tilt change$^{a}$ & 89.8\% & 6.6\%\\
+\quad + gyroscope rotation speed$^{a}$ & 88.7\% & 10.4\%\\
+RF, 13 features, threshold 0.5 & \textbf{92.5\%} & 4.7\%\\
+RF, 13 features, tuned for $\approx$1\% & 77.2\% & \textbf{1.16\%}\\
+\midrule
+EdgeFall: unseen sensor and people & 79\% & 3.4\%$^{b}$\\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Deployed model: + own helmet takes ($\times$5 weight), $\tau=0.72$}}\\
+\quad FallAllD (unseen people) & 82.6\% & 2.03\%\\
+\quad EdgeFall (unseen sensor) & 94.8\% & 4.26\%\\
+\quad Own helmet, mattress falls$^{c}$ & 14/15 & 1/11\\
+\quad Own helmet throws $\rightarrow$ \emph{dropped}$^{c}$ & 4/4 & 0/4\\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize $^{a}$1\,966 impacts with 1~s of aftermath. $^{b}$Share of normal trials with an alarm; all four were ``making a phone call''. $^{c}$One wearer, leave-one-take-out; normal = slow lie-downs and hard sit-downs on the mattress; throws: none called a fall.}
+\vspace{-3mm}
+\end{table}
+
+\subsection{Fall detection}
+Table~\ref{tab:res} shows the effect of each design choice. The fixed rule misses more than a third of falls and still alarms often. The head-tilt change and, above all, the ``movement afterwards'' features are what separate a fall from a hard but harmless movement: after a real fall the sensor is almost motionless (median wobble 0.006~g versus 0.53~g in normal activity). Gyroscope features brought no gain, so the deployed model uses the accelerometer only. The threshold sets the operating point: 92.5\% of falls at 4.7\% false alarms, or 77.2\% at 1.16\%; only 12 of 1\,559 twenty-second daily-activity recordings raised an alarm at the strict setting. Walking trips and slips, the most common falls on a work site, were caught in 86\% of cases; falls while jogging were the hardest (60\%). On the unseen EdgeFall sensor the model kept 79\% of falls, and adding sensor noise, clipping at $\pm$4~g or a random mounting angle changed results by only a few points (82--83\% caught, 0.7--1.5\% false alarms), which supports moving to the MPU6050.
+
+\subsection{Own helmet recordings and helmet-drop class}\label{sec:own}
+A capture tool records labelled 15-s takes from the helmet at 100~Hz (1\,497--1\,498 samples per take). A drop of the prototype produced a 7.25-g peak after a 0.04-g free fall and a perfectly still aftermath (0.002~g), yet the fall-only model answered \emph{normal}: a falling helmet is not a falling person. After adding four recorded throws as a third class, each throw was recognised when left out of training (4/4), and no public fall or normal activity was mistaken for a dropped helmet (0.00\%). The C port gives the same probabilities as Python to within $5\times10^{-7}$ on all test windows.
+
+\subsection{Evaluation plan on the real helmet}
+Two wearers will record, on a mattress with a spotter, controlled forward, backward and sideways falls, together with knocks against a beam, helmet drops and throws, and 30-min sessions of normal work (walking, ladders, crouching, looking up). The model will be retrained with these recordings and tested on the other wearer. Targets are: at least 85\% of falls detected, at most one false alarm per worker-hour, alert on the dashboard within 7~s of the impact (5-s confirmation included), every dropped helmet reported, a full 8-h shift on one 18650 cell, and the measured on-device inference time. ESP-NOW and LoRa ranges will be measured in a long corridor before an underground trial.
+
+\subsection{Limitations}
+All fall data come from neck sensors and lab volunteers; the helmet-drop class rests on four throws by one person; the MQ-2 runs at 3.3~V without calibration and does not measure carbon monoxide (an MQ-7 or electrochemical CO cell is needed); inference time and battery life on the helmet are not yet measured; and a 5-s confirmation delay is accepted to keep false alarms low.
+
+\section{Conclusion and Future Work}
+Smart Safety Helmet shows that a 100-tree Random Forest on a low-cost ESP32-S3 can detect falls on unseen people at about 1\% false alarms, tell a dropped helmet from a fallen worker, and, with RFID checkpoints over ESP-NOW, give the supervisor each worker's last zone without internet or GPS. Next steps are to record falls, knocks and drops from several wearers on the real helmet and retrain, run on battery and measure inference time, calibrate the gas sensor, relay SOS messages to nearby helmets over ESP-NOW, and add a LoRa link for deep galleries.
+
+Two further extensions are planned. First, a loudspeaker at the supervisor station, controlled by the supervisor, can announce by voice which worker is in danger and where. The local alarms and the Morse-code SOS beep patterns of the helmets warn nearby miners that someone needs help, but they do not say who, and in a noisy gallery these signals can be confused. A spoken message from the supervisor removes this confusion and tells everyone exactly which worker to reach. Second, for bigger mines where ESP-NOW does not cover the whole site, LoRa links can carry the same short alert messages between helmets, checkpoints and the supervisor station over much longer distances.
+
+\section*{Acknowledgment}
+The authors thank the IEEE TSYP14 challenge organizers and the creators of the FallAllD and EdgeFall datasets.
+
+\balance
+\footnotesize
+\begin{thebibliography}{10}
+\setlength{\itemsep}{0pt}
+\bibitem{ilo} International Labour Organization, ``Mining: a hazardous work,'' Mar. 23, 2015. [Online]. Available: \url{https://www.ilo.org/resource/mining-hazardous-work}
+\bibitem{igual} R. Igual, C. Medrano, and I. Plaza, ``Challenges, issues and trends in fall detection systems,'' \emph{BioMedical Engineering OnLine}, vol. 12, art. 66, 2013. doi: 10.1186/1475-925X-12-66.
+\bibitem{bourke} A. K. Bourke, J. V. O'Brien, and G. M. Lyons, ``Evaluation of a threshold-based tri-axial accelerometer fall detection algorithm,'' \emph{Gait \& Posture}, vol. 26, no. 2, pp. 194--199, 2007. doi: 10.1016/j.gaitpost.2006.09.012.
+\bibitem{sisfall} A. Sucerquia, J. D. L\'opez, and J. F. Vargas-Bonilla, ``SisFall: A fall and movement dataset,'' \emph{Sensors}, vol. 17, no. 1, art. 198, 2017. doi: 10.3390/s17010198.
+\bibitem{fallalld} M. Saleh, M. Abbas, and R. B. Le Jeann\`es, ``FallAllD: An open dataset of human falls and activities of daily living for classical and deep learning applications,'' \emph{IEEE Sensors J.}, vol. 21, no. 2, pp. 1849--1858, 2021. doi: 10.1109/JSEN.2020.3018335.
+\bibitem{edgefall} ``EdgeFall: Neck-mounted IMU dataset for edge-based fall detection,'' IEEE DataPort. [Online]. Available: \url{https://ieee-dataport.org/documents/edgefall-neck-mounted-imu-dataset-edge-based-fall-detection}
+\bibitem{breiman} L. Breiman, ``Random forests,'' \emph{Machine Learning}, vol. 45, no. 1, pp. 5--32, 2001. doi: 10.1023/A:1010933404324.
+\bibitem{sklearn} F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Mach. Learn. Res.}, vol. 12, pp. 2825--2830, 2011.
+\bibitem{espnow} Espressif Systems, ``ESP-NOW,'' \emph{ESP-IDF Programming Guide}. [Online]. Available: \url{https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_now.html}
+\bibitem{lora} P. Branch, ``Measurements and models of 915 MHz LoRa radio propagation in an underground gold mine,'' \emph{Sensors}, vol. 22, no. 22, art. 8653, 2022. doi: 10.3390/s22228653.
+\end{thebibliography}
+
+\end{document}

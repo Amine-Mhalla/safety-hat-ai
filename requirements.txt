@@ -1,0 +1,6 @@
+numpy
+pandas
+scikit-learn==1.9.1   # the saved model was made with this version
+joblib
+pyserial
+paho-mqtt             # only for the optional Wi-Fi/MQTT link in cave_monitor.py

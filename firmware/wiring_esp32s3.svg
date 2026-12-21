@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1010" viewBox="0 0 1300 1010" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1300" height="1010" fill="#fff"/>
+<text x="40" y="44" font-size="26" font-weight="bold" fill="#111">Safety hat wiring - ESP32-S3 (N16R8), no resistors, no battery</text>
+<text x="40" y="72" font-size="16" fill="#555">Red rail = 3V3 (+), blue rail = GND (-) of the breadboard. Every VCC goes to red, every GND / - leg goes to blue.</text>
+<rect x="60" y="321" width="1215" height="18" rx="4" fill="#fde2e2" stroke="#d32f2f"/>
+<text x="66" y="336" font-size="14" font-weight="bold" text-anchor="start" fill="#d32f2f">+ 3V3 rail (red)</text>
+<rect x="60" y="361" width="1215" height="18" rx="4" fill="#e1ecfd" stroke="#1565c0"/>
+<text x="66" y="376" font-size="14" font-weight="bold" text-anchor="start" fill="#1565c0">- GND rail (blue)</text>
+<rect x="230" y="110" width="260" height="140" rx="8" fill="#2a62c9" stroke="#333" stroke-width="2"/>
+<text x="360" y="140" font-size="17" font-weight="bold" text-anchor="middle" fill="#fff">MPU6050 (GY-521)</text>
+<text x="360" y="162" font-size="11" font-weight="bold" text-anchor="middle" fill="#dde">XDA, XCL, AD0, INT: not used</text>
+<rect x="560" y="150" width="90" height="100" rx="8" fill="#222" stroke="#333" stroke-width="2"/>
+<text x="605" y="185" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">BUZZER</text>
+<ellipse cx="760" cy="180" rx="20" ry="27" fill="#e53935" stroke="#222" stroke-width="2"/>
+<text x="760" y="140" font-size="15" font-weight="bold" text-anchor="middle" fill="#111">LED</text>
+<polyline points="750,205 750,250" fill="none" stroke="#999" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="770,205 770,250" fill="none" stroke="#999" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="850" y="180" width="70" height="70" rx="8" fill="#cfd8dc" stroke="#333" stroke-width="2"/>
+<circle cx="885" cy="215" r="18" fill="#333"/>
+<text x="885" y="168" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">BUTTON</text>
+<rect x="990" y="95" width="200" height="155" rx="8" fill="#2a62c9" stroke="#333" stroke-width="2"/>
+<circle cx="1090" cy="150" r="34" fill="#bdbdbd" stroke="#555" stroke-width="3"/>
+<text x="1090" y="155" font-size="15" font-weight="bold" text-anchor="middle" fill="#111">MQ-2</text>
+<text x="1090" y="205" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff">(FC-22)</text>
+<circle cx="260" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="260" y="238" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">VCC</text>
+<circle cx="320" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="320" y="238" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">GND</text>
+<circle cx="400" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="400" y="238" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">SCL</text>
+<circle cx="460" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="460" y="238" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">SDA</text>
+<circle cx="580" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="580" y="238" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">-</text>
+<circle cx="630" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="630" y="238" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">+</text>
+<circle cx="1010" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="1010" y="238" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">AO</text>
+<circle cx="1060" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="1060" y="238" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">DO</text>
+<circle cx="1110" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="1110" y="238" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">GND</text>
+<circle cx="1160" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="1160" y="238" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">VCC</text>
+<circle cx="750" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<circle cx="770" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<circle cx="862" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<circle cx="908" cy="250" r="6" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="745" y="274" font-size="18" font-weight="bold" text-anchor="end" fill="#111">-</text>
+<rect x="774" y="263" width="84.55999999999999" height="17" rx="3" fill="#fff" opacity="0.9"/>
+<text x="778" y="274" font-size="11" font-weight="bold" text-anchor="start" fill="#111">+ (long leg)</text>
+<rect x="1020.91" y="263" width="78.17999999999999" height="17" rx="3" fill="#fff" opacity="0.9"/>
+<text x="1060" y="274" font-size="11" font-weight="bold" text-anchor="middle" fill="#777">DO: nothing</text>
+<polyline points="260,250 260,330" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="260" cy="330" r="6" fill="#d32f2f" stroke="#222" stroke-width="1.5"/>
+<polyline points="1160,250 1160,330" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1160" cy="330" r="6" fill="#d32f2f" stroke="#222" stroke-width="1.5"/>
+<polyline points="320,250 320,370" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="320" cy="370" r="6" fill="#1565c0" stroke="#222" stroke-width="1.5"/>
+<polyline points="580,250 580,370" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="580" cy="370" r="6" fill="#1565c0" stroke="#222" stroke-width="1.5"/>
+<polyline points="750,250 750,370" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="750" cy="370" r="6" fill="#1565c0" stroke="#222" stroke-width="1.5"/>
+<polyline points="862,250 862,370" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="862" cy="370" r="6" fill="#1565c0" stroke="#222" stroke-width="1.5"/>
+<polyline points="1110,250 1110,370" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1110" cy="370" r="6" fill="#1565c0" stroke="#222" stroke-width="1.5"/>
+<polyline points="400,250 400,700 420,700 420,790" fill="none" stroke="#039be5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="392" y="545.0" transform="rotate(-90 392 545.0)" font-size="13" font-weight="bold" text-anchor="middle" fill="#039be5">SCL → GPIO9</text>
+<polyline points="460,250 460,655 570,655 570,790" fill="none" stroke="#f9a825" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="452" y="522.5" transform="rotate(-90 452 522.5)" font-size="13" font-weight="bold" text-anchor="middle" fill="#f9a825">SDA → GPIO8</text>
+<polyline points="630,250 630,610 820,610 820,790" fill="none" stroke="#616161" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="622" y="500.0" transform="rotate(-90 622 500.0)" font-size="13" font-weight="bold" text-anchor="middle" fill="#616161">buzzer + → GPIO7</text>
+<polyline points="770,250 770,565 870,565 870,790" fill="none" stroke="#8e24aa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="862" y="666.5" transform="rotate(-90 862 666.5)" font-size="13" font-weight="bold" text-anchor="middle" fill="#8e24aa">LED + → GPIO6</text>
+<polyline points="908,250 908,520 920,520 920,790" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="912" y="644.0" transform="rotate(-90 912 644.0)" font-size="13" font-weight="bold" text-anchor="middle" fill="#2e7d32">button → GPIO5</text>
+<polyline points="1010,250 1010,475 970,475 970,790" fill="none" stroke="#ef6c00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="962" y="621.5" transform="rotate(-90 962 621.5)" font-size="13" font-weight="bold" text-anchor="middle" fill="#ef6c00">MQ-2 AO → GPIO4</text>
+<polyline points="1070,790 1070,430 1215,430 1215,330" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1215" cy="330" r="6" fill="#d32f2f" stroke="#222" stroke-width="1.5"/>
+<text x="1062" y="610" transform="rotate(-90 1062 610)" font-size="13" font-weight="bold" text-anchor="middle" fill="#d32f2f">3V3 → red rail</text>
+<polyline points="1180,940 1260,940 1260,370" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1260" cy="370" r="6" fill="#1565c0" stroke="#222" stroke-width="1.5"/>
+<rect x="1134.9" y="587" width="121.1" height="19" rx="3" fill="#fff" opacity="0.9"/>
+<text x="1252" y="600" font-size="13" font-weight="bold" text-anchor="end" fill="#1565c0">GND → blue rail</text>
+<rect x="80" y="768" width="1140" height="195" rx="12" fill="#1b1b1b"/>
+<rect x="900" y="825" width="200" height="105" rx="6" fill="#c8c8c8"/>
+<text x="1000" y="883" font-size="14" font-weight="bold" text-anchor="middle" fill="#333">ESP32-S3-N16R8</text>
+<rect x="90" y="835" width="60" height="40" rx="6" fill="#999"/><rect x="90" y="890" width="60" height="40" rx="6" fill="#999"/>
+<text x="165" y="861" font-size="12" font-weight="bold" text-anchor="start" fill="#bbb">USB port</text>
+<text x="165" y="916" font-size="13" font-weight="bold" text-anchor="start" fill="#ffeb3b">COM port  ← plug the cable here</text>
+<circle cx="120" cy="790" r="9" fill="#777" stroke="#000"/>
+<text x="120" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">GND</text>
+<circle cx="170" cy="790" r="9" fill="#777" stroke="#000"/>
+<text x="170" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">5Vin</text>
+<circle cx="220" cy="790" r="9" fill="#777" stroke="#000"/>
+<text x="220" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">13</text>
+<circle cx="270" cy="790" r="9" fill="#777" stroke="#000"/>
+<text x="270" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">12</text>
+<circle cx="320" cy="790" r="9" fill="#777" stroke="#000"/>
+<text x="320" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">11</text>
+<circle cx="370" cy="790" r="9" fill="#777" stroke="#000"/>
+<text x="370" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">10</text>
+<circle cx="420" cy="790" r="9" fill="#ffd54f" stroke="#000"/>
+<text x="420" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">9</text>
+<circle cx="470" cy="790" r="9" fill="#ef5350" stroke="#000"/>
+<text x="470" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">46</text>
+<circle cx="520" cy="790" r="9" fill="#ef5350" stroke="#000"/>
+<text x="520" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">3</text>
+<circle cx="570" cy="790" r="9" fill="#ffd54f" stroke="#000"/>
+<text x="570" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">8</text>
+<circle cx="620" cy="790" r="9" fill="#777" stroke="#000"/>
+<text x="620" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">18</text>
+<circle cx="670" cy="790" r="9" fill="#777" stroke="#000"/>
+<text x="670" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">17</text>
+<circle cx="720" cy="790" r="9" fill="#777" stroke="#000"/>
+<text x="720" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">16</text>
+<circle cx="770" cy="790" r="9" fill="#777" stroke="#000"/>
+<text x="770" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">15</text>
+<circle cx="820" cy="790" r="9" fill="#ffd54f" stroke="#000"/>
+<text x="820" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">7</text>
+<circle cx="870" cy="790" r="9" fill="#ffd54f" stroke="#000"/>
+<text x="870" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">6</text>
+<circle cx="920" cy="790" r="9" fill="#ffd54f" stroke="#000"/>
+<text x="920" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">5</text>
+<circle cx="970" cy="790" r="9" fill="#ffd54f" stroke="#000"/>
+<text x="970" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">4</text>
+<circle cx="1020" cy="790" r="9" fill="#777" stroke="#000"/>
+<text x="1020" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">RST</text>
+<circle cx="1070" cy="790" r="9" fill="#ffd54f" stroke="#000"/>
+<text x="1070" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">3V3</text>
+<circle cx="1070" cy="790" r="9" fill="#ffd54f" stroke="#000"/>
+<text x="1070" y="820" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">3V3</text>
+<text x="495" y="840" font-size="12" font-weight="bold" text-anchor="middle" fill="#ff8a80">46, 3: never use</text>
+<circle cx="1180" cy="940" r="9" fill="#ffd54f" stroke="#222" stroke-width="1.5"/>
+<text x="1164" y="945" font-size="13" font-weight="bold" text-anchor="end" fill="#fff">GND</text>
+<text x="640" y="945" font-size="12" font-weight="bold" text-anchor="middle" fill="#aaa">bottom header:  ...  41  42  2  1  RX  TX  GND (right end)</text>
+<text x="650" y="998" font-size="13" font-weight="bold" text-anchor="middle" fill="#555">Top header pin order as printed on the board. Unplug USB while wiring.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxOTQ3YTBlMy05ZDI0LTQwNzQtYmYyMi1lNDg3ZjM2ZjcxZGQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAnOFuK21VFuEDpHjNXce2gAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmZjUzZmZjZi0zZGM5LTQ1ZjQtYjNlNi05OTIyNzlmZDBmNDhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoP5cvF/ztXUmEMIA4Q0I40gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggZGVqlj8dUOgRJ13BAYU27Wdg8gRQ1Fg2vOUvI9YBVFCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOK5j++T4kqWLSp+2M/Zd5sAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHmc5Jwa/vM1oPkH9NlknWmExDozOBftF2OKkVYmEJjeZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTZBZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjE5NDdhMGUzLTlkMjQtNDA3NC1iZjIyLWU0ODdmMzZmNzFkZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFhZGQ5NWU5LTI1M2YtNDliZS1iNTBhLTZlNGU1M2ZhNTJjMXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBkZWqWPx1Q6BEnXcEBhTbtZ2DyBFDUWDa85S8j1gFUUKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggfmE9II1fwCv67LtrzhlMQgZs81fxhfbiZNKwBZ9PifiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggLkRR/J2ENppBEdcDCBl7F7nHK+F9FR3+50X70bzE/m90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQD96UoLvuiQvwwXQYNhsUmWbMX2cyc1gpIqkWiN4+c3whqr0v/FeEXGQGNSGlbYC/ufZezptpzOMDcSEaK7S74c=</c2pa:manifest></metadata></svg>
