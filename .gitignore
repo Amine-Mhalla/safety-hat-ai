@@ -9,3 +9,4 @@ hat_model_own.joblib
 report/*.aux
 report/*.log
 report/*.out
+PUSH_TO_GITHUB.bat
